@@ -134,7 +134,10 @@ public class Compatibility {
                 return;
             }
 
-            Intent packageIntent = intent.getParcelableExtra("reason");
+            Intent packageIntent = intent.getParcelableExtra("reason", Intent.class);
+            if (packageIntent == null) {
+                return;
+            }
             Bundle b = packageIntent.getExtras();
             if (b != null) b.size();
             log("intentservice saw: " + packageIntent + " " + b);
